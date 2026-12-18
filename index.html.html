@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gesind</title>
+<meta name="claude:search" content="Gesind, gestão de influência digital: aplicativo pessoal para criadores de conteúdo anotarem ideias com etiquetas e planejarem postagens em um calendário. Visual roxo inspirado no Instagram, com etiquetas em formato de stories e lista dos próximos conteúdos. Parecido com Google Keep somado a um calendário editorial.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gesind">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7B2FF7">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#F7F1FF;--card:#fff;--ink:#24103F;--mut:#7A6A96;--pri:#7B2FF7;--pink:#F25CA2;--line:#E8DCFA;--chip:#EFE4FF;--grad:linear-gradient(135deg,#6B21E8,#B03DF0 55%,#F25CA2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150A26;--card:#221238;--ink:#F3EBFF;--mut:#A793C7;--line:#35224F;--chip:#2F1B4B}}
+:root[data-theme="dark"]{--bg:#150A26;--card:#221238;--ink:#F3EBFF;--mut:#A793C7;--line:#35224F;--chip:#2F1B4B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+main{padding:0 16px 170px}
+.top{padding:18px 16px 4px}
+.top small{color:var(--mut);font-weight:600;text-transform:capitalize}
+.br{display:block;width:max-content;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top h1{margin:2px 0 14px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.today{background:var(--grad);color:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 10px 28px -12px rgba(123,47,247,.7)}
+.today b{font-size:13px;font-weight:700;opacity:.85}
+.today p{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.3}
+.today button{margin-top:10px;background:rgba(255,255,255,.22);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:18px 16px 6px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;width:64px;text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line);margin-bottom:5px}
+.st.on .ring{background:var(--grad)}.st.on{color:var(--ink)}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);border:3px solid var(--bg);font-style:normal;font-weight:800;font-size:20px;color:var(--pri);background:var(--chip)}
+.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 16px;margin-top:12px}
+.note h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.note p{margin:0;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tg{background:var(--chip);color:var(--pri);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
+:root[data-theme="dark"] .tg{color:#C9A7FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg{color:#C9A7FF}}
+.empty{text-align:center;color:var(--mut);padding:44px 24px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:6px}
+.cn{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cn strong{font-size:17px;font-weight:800;text-transform:capitalize}
+.cn button{width:36px;height:36px;border-radius:50%;background:var(--chip);color:var(--pri);font-weight:800;font-size:16px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.g em{font-style:normal;font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1;border-radius:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day.td{box-shadow:inset 0 0 0 2px var(--pri)}
+.day.sel{background:var(--grad);color:#fff;box-shadow:none}
+.dots{display:flex;gap:2px;height:5px}.dots b{width:5px;height:5px;border-radius:50%;background:var(--pink)}
+.day.sel .dots b{background:#fff}
+.sec{margin:22px 2px 2px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.sec small{color:var(--mut);font-weight:600}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}
+.ck{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);color:transparent;font-weight:800;display:grid;place-items:center}
+.ck.on{background:var(--grad);border-color:transparent;color:#fff}
+.rt{flex:1;text-align:left;min-width:0}
+.rt strong{display:block;font-weight:700}
+.row.done .rt strong{text-decoration:line-through;color:var(--mut)}
+.rt small{color:var(--mut);font-weight:600}
+.rt small span+span{margin-left:10px;color:var(--pri)}
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mut);padding:4px}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .on{color:var(--pri)}
+:root[data-theme="dark"] .tabs .on{color:#C9A7FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs .on{color:#C9A7FF}}
+.fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--grad);color:#fff;font-size:30px;font-weight:500;box-shadow:0 12px 26px -8px rgba(123,47,247,.8)}
+.scrim{position:fixed;inset:0;background:rgba(20,6,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.scrim.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h2{margin:0 0 12px;font-size:20px;font-weight:800}
+.sheet input,.sheet textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;outline:none}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--pri)}
+.sheet textarea{min-height:130px;resize:vertical}
+.sheet label{display:block;font-weight:700;font-size:13px;color:var(--mut);margin:4px 2px 6px}
+.chip{background:var(--chip);color:var(--pri);border-radius:99px;padding:6px 13px;font-weight:700;font-size:13.5px;margin:0 6px 8px 0}
+.chip.on{background:var(--grad);color:#fff}
+.nt{display:flex;gap:8px}.nt input{margin:0}
+.nt button,.btn{border-radius:14px;padding:12px 16px;font-weight:800}
+.nt button{background:var(--chip);color:var(--pri)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;background:var(--chip);color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--grad);color:#fff;flex:2}
+.btn.d{color:#D6336C}
+.bigbtn{display:block;width:100%;border-radius:24px;padding:22px 16px;background:var(--grad);color:#fff;font-weight:800;font-size:19px;letter-spacing:.05em;text-align:center;box-shadow:0 12px 26px -10px rgba(123,47,247,.8)}
+.bigbtn.alt{background:var(--chip);color:var(--pri);box-shadow:none;font-size:15px;padding:16px;margin-top:12px;letter-spacing:.02em}
+:root[data-theme="dark"] .bigbtn.alt{color:#C9A7FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bigbtn.alt{color:#C9A7FF}}
+.hint{color:var(--mut);text-align:center;font-weight:600;font-size:13.5px;margin:14px 8px 0}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><b class="br">Gesind</b><small id="dt"></small><h1 id="ttl"></h1><div class="today" id="today"></div></div>
+<div id="stories"></div>
+<main id="view"></main>
+<button class="fab" id="fab" aria-label="Adicionar">+</button>
+<nav class="tabs" id="tabs">
+<button data-a="tab" data-v="ideias"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Ideias</button>
+<button data-a="tab" data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Calendário</button>
+<button data-a="tab" data-v="prox"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Próximos</button>
+<button data-a="tab" data-v="outros"><svg viewBox="0 0 24 24"><path style="stroke-width:3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>OUTROS</button>
+</nav>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+<script>
+const $=s=>document.querySelector(s),KEY="estudio-ideias-v1";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>iso(new Date()),uid=()=>Math.random().toString(36).slice(2,9);
+const M3=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fmt=k=>{const[,m,d]=k.split("-").map(Number);return d+" "+M3[m-1]};
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+function seed(){return{tags:["vlog","autocuidado","psicologia","reels","carrossel"],
+notes:[{id:uid(),title:"Rotina de cabelo à noite",text:"Mostrar o passo a passo: desembaraçar, óleo nas pontas e touca de cetim.\nGancho: “o erro que eu cometia todo dia”.",tags:["autocuidado","reels"]},
+{id:uid(),title:"Ansiedade no dia a dia",text:"Carrossel com 5 sinais que a gente ignora e uma técnica simples de respiração.",tags:["psicologia","carrossel"]}],
+posts:[{id:uid(),title:"Vlog: dia de gravação",tag:"vlog",date:today(),done:false},{id:uid(),title:"Carrossel: ansiedade",tag:"psicologia",date:plus(2),done:false},{id:uid(),title:"Reels: rotina de cabelo",tag:"autocuidado",date:"",done:false}]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.notes)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tab="ideias",flt="",sel=today(),n0=new Date(),cal={y:n0.getFullYear(),m:n0.getMonth()};
+
+function render(){
+ const now=new Date();
+ $("#dt").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ $("#ttl").textContent={ideias:"Minhas ideias",cal:"Calendário",prox:"Próximos conteúdos",outros:"OUTROS"}[tab];
+ const tp=S.posts.filter(p=>p.date===today()),open=tp.filter(p=>!p.done);
+ $("#today").style.display=tab==="outros"?"none":"";
+ $("#fab").style.display=tab==="outros"?"none":"";
+ $("#today").innerHTML=open.length?`<b>Hoje você posta</b><p>${open.map(p=>esc(p.title)).join("<br>")}</p>`
+  :`<b>Hoje</b><p>${tp.length?"Tudo postado por hoje. Boa!":"Nada planejado para hoje"}</p>${tp.length?"":'<button data-a="newpost" data-v="'+today()+'">Planejar conteúdo</button>'}`;
+ $("#stories").innerHTML=tab==="ideias"?`<div class="stories">${["",...S.tags].map(t=>`<button class="st ${flt===t?"on":""}" data-a="flt" data-v="${esc(t)}"><div class="ring"><i>${t?"#":"★"}</i></div><span>${t?esc(t):"Todas"}</span></button>`).join("")}</div>`:"";
+ $("#view").innerHTML={ideias:vIdeias,cal:vCal,prox:vProx,outros:vOutros}[tab]();
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+ $("#fab").setAttribute("aria-label",tab==="ideias"?"Nova ideia":"Novo conteúdo");
+}
+function vIdeias(){
+ const l=S.notes.filter(n=>!flt||n.tags.includes(flt));
+ if(!l.length)return`<div class="empty"><b>${flt?"Nenhuma ideia em #"+esc(flt):"Sua primeira ideia mora aqui"}</b>Toque no + para anotar antes que ela escape.</div>`;
+ return l.map(n=>`<button class="note" data-a="note" data-v="${n.id}"><h3>${esc(n.title||"Sem título")}</h3><p>${esc(n.text)}</p><div class="tags">${n.tags.map(t=>`<span class="tg">#${esc(t)}</span>`).join("")}</div></button>`).join("");
+}
+function postRow(p){return`<div class="row ${p.done?"done":""}"><button class="ck ${p.done?"on":""}" data-a="ck" data-v="${p.id}" aria-label="Marcar como postado">✓</button><button class="rt" data-a="post" data-v="${p.id}"><strong>${esc(p.title)}</strong><small>${p.date?`<span>${fmt(p.date)}</span>`:"<span>Sem data</span>"}${p.tag?`<span>#${esc(p.tag)}</span>`:""}</small></button></div>`}
+function vCal(){
+ const{y,m}=cal,first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+ let c="";for(let i=0;i<first;i++)c+="<i></i>";
+ for(let d=1;d<=dim;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),n=S.posts.filter(p=>p.date===k).length;
+  c+=`<button class="day ${k===today()?"td":""} ${k===sel?"sel":""}" data-a="day" data-v="${k}">${d}<span class="dots">${"<b></b>".repeat(Math.min(n,3))}</span></button>`}
+ const l=S.posts.filter(p=>p.date===sel);
+ return`<div class="cal"><div class="cn"><button data-a="mo" data-v="-1" aria-label="Mês anterior">‹</button><strong>${new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}</strong><button data-a="mo" data-v="1" aria-label="Próximo mês">›</button></div><div class="g">${["D","S","T","Q","Q","S","S"].map(x=>`<em>${x}</em>`).join("")}${c}</div></div>
+ <div class="sec">${fmt(sel)}<small>${l.length?l.length+" conteúdo(s)":"livre"}</small></div>${l.map(postRow).join("")||'<div class="empty">Dia livre. Toque no + para planejar um conteúdo.</div>'}`;
+}
+function vProx(){
+ const t=today(),a=S.posts.filter(p=>p.date&&p.date<t&&!p.done),b=S.posts.filter(p=>p.date>=t).sort((x,y)=>x.date.localeCompare(y.date)),c=S.posts.filter(p=>!p.date);
+ const g=(h,l)=>l.length?`<div class="sec">${h}<small>${l.length}</small></div>${l.map(postRow).join("")}`:"";
+ return(g("Atrasados",a)+g("Agendados",b)+g("Ainda sem data",c))||'<div class="empty"><b>Nada na fila</b>Toque no + para anotar o próximo conteúdo.</div>';
+}
+const BK=KEY+"-ultimo-backup";
+function vOutros(){
+ let u="";try{u=localStorage.getItem(BK)||""}catch(e){}
+ return`<button class="bigbtn" data-a="backup">SALVAR DADOS</button>
+ <p class="hint">${u?"Último backup: "+esc(u):"Você ainda não salvou nenhum backup."}</p>
+ <button class="bigbtn alt" data-a="restore">Restaurar dados</button>
+ <input type="file" id="rf" accept=".json,application/json" hidden>
+ <p class="hint">Ao salvar, guarde o arquivo no app Arquivos, no iCloud ou envie para você mesmo.</p>`}
+function doBackup(){
+ const nome="gesind-backup-"+today()+".json";
+ const blob=new Blob([JSON.stringify({app:"gesind",versao:1,salvoEm:new Date().toISOString(),dados:S},null,1)],{type:"application/json"});
+ const ok=()=>{try{localStorage.setItem(BK,new Date().toLocaleString("pt-BR"))}catch(e){}render()};
+ const file=new File([blob],nome,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  navigator.share({files:[file],title:"Backup Gesind"}).then(ok).catch(e=>{if(e&&e.name!=="AbortError")baixar()});
+ }else baixar();
+ function baixar(){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok()}
+}
+document.addEventListener("change",e=>{
+ if(e.target.id!=="rf"||!e.target.files[0])return;
+ const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result),d=j.dados||j;
+  if(!d||!Array.isArray(d.notes)||!Array.isArray(d.posts)||!Array.isArray(d.tags))throw 0;
+  if(!confirm("Substituir os dados atuais pelos do backup?")){e.target.value="";return}
+  S=d;save();render();alert("Dados restaurados!")}catch(x){alert("Esse arquivo não parece ser um backup do Gesind.");e.target.value=""}};
+ r.readAsText(e.target.files[0]);
+});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function openSheet(h){$("#sheet").innerHTML=h;$("#scrim").classList.add("on")}
+function closeSheet(){$("#scrim").classList.remove("on")}
+function tagChips(set,multi){return S.tags.map(t=>`<button class="chip ${set.has(t)?"on":""}" data-t="${esc(t)}">#${esc(t)}</button>`).join("")}
+function armDelete(btn,fn){btn.onclick=()=>{if(btn.dataset.s){fn()}else{btn.dataset.s=1;btn.textContent="Toque de novo para excluir"}}}
+function noteSheet(id){
+ const n=S.notes.find(x=>x.id===id)||{title:"",text:"",tags:[]},tags=new Set(n.tags);
+ openSheet(`<h2>${id?"Editar ideia":"Nova ideia"}</h2><input id="t" placeholder="Título da ideia" value="${esc(n.title)}"><textarea id="x" placeholder="Escreva tudo: gancho, roteiro, referências...">${esc(n.text)}</textarea><label>Etiquetas</label><div id="tc">${tagChips(tags)}</div><div class="nt"><input id="nt" placeholder="Nova etiqueta"><button id="na">Criar</button></div>
+ <div class="acts"><button class="btn p" id="sv">Salvar ideia</button>${id?'<button class="btn" id="cv">Virar conteúdo</button><button class="btn d" id="dl">Excluir</button>':""}</div>`);
+ const draw=()=>{$("#tc").innerHTML=tagChips(tags);$("#tc").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const t=c.dataset.t;tags.has(t)?tags.delete(t):tags.add(t);draw()})};draw();
+ const add=()=>{const v=$("#nt").value.trim().toLowerCase().replace(/^#/,"");if(!v)return;if(!S.tags.includes(v))S.tags.push(v);tags.add(v);$("#nt").value="";draw()};
+ $("#na").onclick=add;$("#nt").onkeydown=e=>{if(e.key==="Enter")add()};
+ $("#sv").onclick=()=>{const t=$("#t").value.trim(),x=$("#x").value.trim();if(!t&&!x){$("#t").focus();return}
+  if(id){Object.assign(n,{title:t,text:x,tags:[...tags]})}else S.notes.unshift({id:uid(),title:t,text:x,tags:[...tags]});save();closeSheet();render()};
+ if(id){$("#cv").onclick=()=>{S.posts.unshift({id:uid(),title:n.title||n.text.slice(0,40),tag:n.tags[0]||"",date:"",done:false});save();closeSheet();tab="prox";render()};
+  armDelete($("#dl"),()=>{S.notes=S.notes.filter(x=>x.id!==id);save();closeSheet();render()})}
+}
+function postSheet(id,date){
+ const p=S.posts.find(x=>x.id===id)||{title:"",tag:"",date:date||""};let tag=p.tag;
+ openSheet(`<h2>${id?"Editar conteúdo":"Novo conteúdo"}</h2><input id="t" placeholder="O que vai ser postado?" value="${esc(p.title)}"><label>Etiqueta</label><div id="tc"></div><label>Data de postagem</label><input id="d" type="date" value="${p.date}">
+ <div class="acts"><button class="btn p" id="sv">Salvar conteúdo</button>${id?'<button class="btn d" id="dl">Excluir</button>':""}</div>`);
+ const draw=()=>{$("#tc").innerHTML=S.tags.map(t=>`<button class="chip ${tag===t?"on":""}" data-t="${esc(t)}">#${esc(t)}</button>`).join("");$("#tc").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{tag=tag===c.dataset.t?"":c.dataset.t;draw()})};draw();
+ $("#sv").onclick=()=>{const t=$("#t").value.trim();if(!t){$("#t").focus();return}const d=$("#d").value;
+  if(id)Object.assign(p,{title:t,tag,date:d});else S.posts.unshift({id:uid(),title:t,tag,date:d,done:false});if(d)sel=d;save();closeSheet();render()};
+ if(id)armDelete($("#dl"),()=>{S.posts=S.posts.filter(x=>x.id!==id);save();closeSheet();render()});
+}
+document.addEventListener("click",e=>{
+ if(e.target===$("#scrim"))return closeSheet();
+ const b=e.target.closest("[data-a]");if(!b)return;const v=b.dataset.v;
+ ({tab:()=>{tab=v;render()},flt:()=>{flt=v;render()},note:()=>noteSheet(v),post:()=>postSheet(v),newpost:()=>postSheet("",v),
+ ck:()=>{const p=S.posts.find(x=>x.id===v);p.done=!p.done;save();render()},
+ day:()=>{sel=v;render()},backup:()=>doBackup(),restore:()=>$("#rf").click(),mo:()=>{cal.m+=+v;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render()}})[b.dataset.a]();
+});
+$("#fab").onclick=()=>tab==="ideias"?noteSheet():postSheet("",tab==="cal"?sel:"");
+render();
+</script>
+</body>
+</html>
